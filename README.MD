@@ -364,6 +364,10 @@ ros2 service call /camera/get_sdk_version orbbec_camera_msgs/srv/GetString '{}'
 
 For more usage details, please refer to the official [OrbbecSDK ROS2 documentation](https://orbbec.github.io/OrbbecSDK_ROS2/en/source/camera_devices/4_application_guide/application_guide.html)
 
+## ROS 2 Kilted (fork addition)
+
+This `kilted` branch builds on ROS 2 Kilted with a plain `colcon build`, no patches needed: an example node uses the current `rclcpp::QoS` API, and Kilted's `message_filters` deprecation warnings no longer fail the `-Werror` build.
+
 ## TF prefix (fork addition)
 
 `tf_prefix` (launch argument and node parameter, default empty) is prepended to every TF frame the driver names: the root `<camera_name>_link`, each stream's frame and optical frame, and `<camera_name>_accel_gyro_optical_frame`. With the default nothing changes. Set it to `robot1/` so several robots can share one `/tf`:
