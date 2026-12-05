@@ -12,8 +12,7 @@ jobs:
     strategy:
       matrix:
         include:
-            - {image: "ubuntu:22.04", ros: humble}
-            - {image: "ubuntu:24.04", ros: jazzy}
+            - {image: "ubuntu:24.04", ros: kilted}
 
     container:
       image: ${{ matrix.image }}
